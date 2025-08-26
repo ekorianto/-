@@ -1,7 +1,8 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Factory, TrendingUp, PackageCheck, ListTodo, Wrench, Clock, Activity } from 'lucide-react';
+import { HardHat, TrendingUp, PackageCheck, ListTodo, Wrench, Clock, Activity, Droplets, Box } from 'lucide-react';
 import { getDashboardData } from '@/lib/data';
 import type { DashboardData, WorkOrder } from '@/lib/types';
 import { MetricCard } from '@/components/dashboard/metric-card';
@@ -16,9 +17,9 @@ function formatNumber(num: number) {
 }
 
 const LineCard = ({ title, data, icon, color, showActualQty = false }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string, showActualQty?: boolean }) => (
-    <Card className="flex flex-col h-full border-l-4" style={{ borderLeftColor: color }}>
+    <Card className="flex flex-col h-full border-t-4" style={{ borderTopColor: color }}>
         <CardHeader>
-            <CardTitle className="flex items-center gap-3 text-xl font-bold" style={{ color }}>
+            <CardTitle className="flex items-center gap-3 text-lg font-bold" style={{ color }}>
                 {icon} {title}
             </CardTitle>
         </CardHeader>
@@ -35,19 +36,20 @@ const DashboardContent = () => {
   useEffect(() => {
     const fetchData = async () => {
         try {
+            setLoading(true);
             const dashboardData = await getDashboardData();
             setData(dashboardData);
         } catch (error) {
             console.error("Failed to fetch data", error);
         } finally {
-            if (loading) setLoading(false);
+            setLoading(false);
         }
     };
     
     fetchData();
     const intervalId = setInterval(fetchData, 60000);
     return () => clearInterval(intervalId);
-  }, [loading]);
+  }, []);
 
   if (loading || !data) {
     return (
@@ -73,8 +75,8 @@ const DashboardContent = () => {
           </h2>
           <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-6">
             <LineCard title="Lasting" data={data.inProgress.lasting} icon={<TrendingUp className="h-6 w-6" />} color="hsl(var(--chart-1))" showActualQty={true} />
-            <LineCard title="PU Pouring" data={data.inProgress.puPouring} icon={<TrendingUp className="h-6 w-6" />} color="hsl(var(--chart-2))" showActualQty={true}/>
-            <LineCard title="Packing" data={data.inProgress.packing} icon={<TrendingUp className="h-6 w-6" />} color="hsl(var(--chart-3))" showActualQty={true}/>
+            <LineCard title="PU Pouring" data={data.inProgress.puPouring} icon={<Droplets className="h-6 w-6" />} color="hsl(var(--chart-2))" showActualQty={true}/>
+            <LineCard title="Packing" data={data.inProgress.packing} icon={<Box className="h-6 w-6" />} color="hsl(var(--chart-3))" showActualQty={true}/>
           </div>
       </div>
 
@@ -110,8 +112,8 @@ const SidebarContent = () => {
   return (
     <div className="flex h-full flex-col gap-4 bg-card p-4">
       <div className="flex items-center gap-3 border-b pb-4">
-        <Factory className="h-10 w-10 text-primary" />
-        <h1 className="text-xl font-bold tracking-tight">
+        <HardHat className="h-10 w-10 text-primary" />
+        <h1 className="text-xl font-bold tracking-tight text-primary">
           GOLDEN SHENZHEN SAFETY INDONESIA
         </h1>
       </div>
@@ -134,13 +136,13 @@ const SidebarContent = () => {
             <MetricCard
               title="PU Pouring"
               value={formatNumber(data.kpi.puPouring)}
-              icon={<PackageCheck className="h-8 w-8 text-[hsl(var(--chart-2))]" />}
+              icon={<Droplets className="h-8 w-8 text-[hsl(var(--chart-2))]" />}
               description="Total Output Aktual"
             />
             <MetricCard
               title="Packing"
               value={formatNumber(data.kpi.packing)}
-              icon={<PackageCheck className="h-8 w-8 text-[hsl(var(--chart-3))]" />}
+              icon={<Box className="h-8 w-8 text-[hsl(var(--chart-3))]" />}
               description="Total Output Aktual"
             />
           </>
