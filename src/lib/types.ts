@@ -1,0 +1,28 @@
+export type WorkOrder = {
+  spk: string;
+  deskripsi: string;
+  qty: number;
+};
+
+export type DashboardData = {
+  kpi: {
+    lasting: number;
+    puPouring: number;
+    packing: number;
+  };
+  inProgress: {
+    lasting: WorkOrder[];
+    puPouring: WorkOrder[];
+    packing: WorkOrder[];
+  };
+  queue: {
+    lasting: WorkOrder[];
+    puPouring: WorkOrder[];
+    packing: WorkOrder[];
+  };
+  downtime: {
+    total: number;
+    labels: string[];
+    data: number[];
+  };
+};
