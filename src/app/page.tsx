@@ -17,6 +17,38 @@ function formatNumber(num: number) {
   return new Intl.NumberFormat('en-US').format(num);
 }
 
+const LastingIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10.2,3.1a1.5,1.5,0,0,1,1.6,0L21,8.35l-2.65,1.53L10.8,3.1Z"/>
+        <path d="M21.5,10.65l-11,6.35L2.5,11.5v-3l11-6.35,8,4.6Z" strokeMiterlimit="10" strokeWidth="2"/>
+        <path d="M13.5,17v4.5"/>
+        <path d="M13.5,17l8-4.5"/>
+        <path d="M4.5,9.5l9,5.2"/>
+    </svg>
+);
+
+const PuPouringIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10.2,3.1a1.5,1.5,0,0,1,1.6,0L21,8.35l-2.65,1.53L10.8,3.1Z"/>
+        <path d="M21.5,10.65l-11,6.35L2.5,11.5v-3l11-6.35,8,4.6Z" strokeMiterlimit="10" strokeWidth="2"/>
+        <path d="M13.5,17v4.5"/>
+        <path d="M13.5,17l8-4.5"/>
+        <path d="M4.5,9.5l9,5.2"/>
+        <rect x="2" y="18" width="20" height="3" rx="1.5"/>
+    </svg>
+);
+
+const PackingIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        <path d="M17.5 13.2L14 11.2"></path>
+        <path d="M17.5 18.8L14 20.8"></path>
+    </svg>
+);
+
+
 const DashboardContent = () => {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -54,20 +86,20 @@ const DashboardContent = () => {
       <div className="mx-auto max-w-7xl space-y-8">
         <ProductionLineCard 
           title="Lasting" 
-          workOrders={[...data.inProgress.lasting, ...data.queue.lasting]}
-          icon={<TrendingUp className="h-8 w-8" />}
+          workOrders={data.inProgress.lasting.concat(data.queue.lasting)}
+          icon={<LastingIcon />}
           color="hsl(var(--chart-1))"
         />
         <ProductionLineCard 
           title="PU Pouring" 
-          workOrders={[...data.inProgress.puPouring, ...data.queue.puPouring]}
-          icon={<Droplets className="h-8 w-8" />}
+          workOrders={data.inProgress.puPouring.concat(data.queue.puPouring)}
+          icon={<PuPouringIcon />}
           color="hsl(var(--chart-2))"
         />
         <ProductionLineCard 
           title="Packing" 
-          workOrders={[...data.inProgress.packing, ...data.queue.packing]}
-          icon={<Box className="h-8 w-8" />}
+          workOrders={data.inProgress.packing.concat(data.queue.packing)}
+          icon={<PackingIcon />}
           color="hsl(var(--chart-3))"
         />
       </div>
