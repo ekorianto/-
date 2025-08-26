@@ -54,22 +54,19 @@ const DashboardContent = () => {
       <div className="mx-auto max-w-7xl space-y-8">
         <ProductionLineCard 
           title="Lasting" 
-          inProgressData={data.inProgress.lasting}
-          queueData={data.queue.lasting}
+          workOrders={[...data.inProgress.lasting, ...data.queue.lasting]}
           icon={<TrendingUp className="h-8 w-8" />}
           color="hsl(var(--chart-1))"
         />
         <ProductionLineCard 
           title="PU Pouring" 
-          inProgressData={data.inProgress.puPouring}
-          queueData={data.queue.puPouring}
+          workOrders={[...data.inProgress.puPouring, ...data.queue.puPouring]}
           icon={<Droplets className="h-8 w-8" />}
           color="hsl(var(--chart-2))"
         />
         <ProductionLineCard 
           title="Packing" 
-          inProgressData={data.inProgress.packing}
-          queueData={data.queue.packing}
+          workOrders={[...data.inProgress.packing, ...data.queue.packing]}
           icon={<Box className="h-8 w-8" />}
           color="hsl(var(--chart-3))"
         />
