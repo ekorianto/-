@@ -9,6 +9,7 @@ import { MetricCard } from '@/components/dashboard/metric-card';
 import { DowntimeAnalysis } from '@/components/dashboard/downtime-analysis';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { WorkOrderTable } from '@/components/dashboard/work-order-table';
+import { ProgressChart } from '@/components/dashboard/progress-chart';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ThemeToggle } from '@/components/dashboard/theme-toggle';
 
@@ -17,18 +18,37 @@ function formatNumber(num: number) {
   return new Intl.NumberFormat('en-US').format(num);
 }
 
-const LineCard = ({ title, data, icon, color, showActualQty = false }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string, showActualQty?: boolean }) => (
-    <Card className="flex flex-col h-full bg-secondary/30 backdrop-blur-sm border-secondary shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
-        <CardHeader>
-            <CardTitle className="flex items-center gap-3 text-lg font-bold" style={{ color }}>
-                {icon} {title}
-            </CardTitle>
-        </CardHeader>
-        <CardContent className="flex-grow">
-            <WorkOrderTable data={data} showActualQty={showActualQty} />
-        </CardContent>
-    </Card>
-);
+const LineCard = ({ title, data, icon, color, showActualQty = false }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string, showActualQty?: boolean }) => {
+    
+    // Aggregate data for the progress chart, only if it's an "In Progress" card
+    const chartData = showActualQty && data.length > 0 ? data.reduce((acc, order) => {
+        acc.qty += order.qty;
+        acc.qtyAktual += order.qtyAktual;
+        return acc;
+    }, { qty: 0, qtyAktual: 0 }) : null;
+
+    return (
+        <Card className="flex flex-col h-full bg-secondary/30 backdrop-blur-sm border-secondary shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-lg font-bold" style={{ color }}>
+                    {icon} {title}
+                </CardTitle>
+            </CardHeader>
+            <CardContent className="flex-grow flex flex-col gap-4">
+                <WorkOrderTable data={data} showActualQty={showActualQty} />
+                {chartData && chartData.qty > 0 && (
+                    <div className="mt-auto pt-2 border-t border-border/20">
+                         <ProgressChart 
+                            qtySpk={chartData.qty} 
+                            qtyAktual={chartData.qtyAktual} 
+                            color={color} 
+                         />
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+    );
+};
 
 const DashboardContent = () => {
   const [data, setData] = useState<DashboardData | null>(null);
