@@ -2,12 +2,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { HardHat, TrendingUp, PackageCheck, ListTodo, Wrench, Clock, Activity, Droplets, Box } from 'lucide-react';
+import { HardHat } from 'lucide-react';
 import { getDashboardData } from '@/lib/data';
 import type { DashboardData, WorkOrder } from '@/lib/types';
 import { MetricCard } from '@/components/dashboard/metric-card';
 import { DowntimeAnalysis } from '@/components/dashboard/downtime-analysis';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ThemeToggle } from '@/components/dashboard/theme-toggle';
 import { ProductionLineCard } from '@/components/dashboard/production-line-card';
@@ -141,7 +140,7 @@ const SidebarContent = () => {
           <h1 className="text-xl font-bold tracking-tight text-primary">
             GOLDEN SHENZHEN SAFETY INDONESIA
           </h1>
-          <p className="text-sm font-semibold text-muted-foreground">KAWANLAMA MANUFACTURING</p>
+          <p className="text-sm font-semibold text-muted-foreground">Kawan Lama Manufacturing</p>
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-6 overflow-auto">
