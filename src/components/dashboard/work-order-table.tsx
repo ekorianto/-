@@ -20,8 +20,11 @@ function formatNumber(num: number) {
 }
 
 export function WorkOrderTable({ data, showActualQty = false }: WorkOrderTableProps) {
+  // Use a different height for the queue table vs in-progress
+  const tableHeightClass = showActualQty ? "h-[100px]" : "h-[200px]";
+
   return (
-      <ScrollArea className="h-full">
+      <ScrollArea className={tableHeightClass}>
         <Table>
           <TableHeader className="sticky top-0 bg-secondary/50 backdrop-blur-sm z-10">
             <TableRow>
