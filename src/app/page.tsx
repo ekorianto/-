@@ -24,7 +24,7 @@ export default async function Home() {
           </h1>
         </div>
         <p className="hidden text-sm text-muted-foreground md:block">
-          📊 Production Line Performance Analysis
+          📊 Analisis Performa Line Produksi
         </p>
         <div className="ml-auto">
           <ThemeToggle />

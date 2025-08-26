@@ -1,5 +1,7 @@
 import type { DashboardData } from '@/lib/types';
 
+// Ini adalah data mock untuk mensimulasikan output dari Code.gs Anda.
+// Di aplikasi nyata, ini bisa berasal dari database atau API.
 export function getDashboardData(): DashboardData {
   return {
     kpi: {
