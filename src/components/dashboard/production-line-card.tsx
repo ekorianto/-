@@ -22,7 +22,7 @@ export function ProductionLineCard({ title, inProgressData, queueData, icon, col
                     {icon} {title}
                 </CardTitle>
             </CardHeader>
-            <CardContent className="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <CardContent className="flex flex-col gap-8 p-6">
                 <div className="flex flex-col gap-4">
                     <h3 className="text-xl font-semibold flex items-center gap-3 text-foreground/90">
                         <Activity className="h-6 w-6 text-primary" />
