@@ -26,15 +26,9 @@ export function ProductionLineCard({ title, inProgressData, queueData, icon, col
                 <div className="flex flex-col gap-4">
                     <h3 className="text-xl font-semibold flex items-center gap-3 text-foreground/90">
                         <Activity className="h-6 w-6 text-primary" />
-                        Work Orders In Progress
+                        Work Orders In Progress & Production Queue
                     </h3>
                     <WorkOrderTable data={inProgressData} showActualQty={true} />
-                </div>
-                <div className="flex flex-col gap-4">
-                    <h3 className="text-xl font-semibold flex items-center gap-3 text-foreground/90">
-                        <ListTodo className="h-6 w-6 text-primary" />
-                        Production Queue
-                    </h3>
                     <WorkOrderTable data={queueData} />
                 </div>
             </CardContent>

@@ -20,7 +20,11 @@ function formatNumber(num: number) {
 }
 
 export function WorkOrderTable({ data, showActualQty = false }: WorkOrderTableProps) {
-  const tableHeightClass = "h-[150px]";
+  const tableHeightClass = data.length > 0 ? "h-[150px]" : "h-auto";
+
+  if (data.length === 0 && !showActualQty) {
+    return null; // Don't render the queue table if it's empty
+  }
 
   return (
       <ScrollArea className={tableHeightClass}>
@@ -31,7 +35,9 @@ export function WorkOrderTable({ data, showActualQty = false }: WorkOrderTablePr
               <TableHead className="w-[150px] font-bold text-base">Article</TableHead>
               <TableHead className="font-bold text-base">Deskripsi</TableHead>
               <TableHead className="text-right font-bold text-base">Qty SPK</TableHead>
-              {showActualQty && <TableHead className="text-right font-bold text-base">Qty Aktual</TableHead>}
+              <TableHead className="text-right font-bold text-base">
+                {showActualQty ? 'Qty Aktual' : ''}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -46,17 +52,15 @@ export function WorkOrderTable({ data, showActualQty = false }: WorkOrderTablePr
                   <TableCell className="text-right font-mono font-semibold py-2">
                     {formatNumber(item.qty)}
                   </TableCell>
-                  {showActualQty && (
-                    <TableCell className="text-right font-mono font-semibold py-2 text-green-400">
-                        {formatNumber(item.qtyAktual)}
-                    </TableCell>
-                  )}
+                  <TableCell className="text-right font-mono font-semibold py-2 text-green-400">
+                      {showActualQty ? formatNumber(item.qtyAktual) : ''}
+                  </TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={showActualQty ? 5 : 4}
+                  colSpan={5}
                   className="h-24 text-center text-muted-foreground text-base"
                 >
                   Tidak ada data untuk ditampilkan.
