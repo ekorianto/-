@@ -2,7 +2,7 @@
 "use client"
 
 import * as React from "react"
-import { Pie, PieChart as RechartsPieChart, ResponsiveContainer } from "recharts"
+import { Pie, PieChart as RechartsPieChart, ResponsiveContainer, Cell } from "recharts"
 import {
   ChartConfig,
   ChartContainer,
@@ -17,26 +17,32 @@ interface DowntimeChartProps {
   }[]
 }
 
+const COLORS = [
+  'hsl(var(--chart-1))',
+  'hsl(var(--chart-2))',
+  'hsl(var(--chart-3))',
+  'hsl(var(--chart-4))',
+  'hsl(var(--chart-5))'
+];
+
 export function DowntimeChart({ data }: DowntimeChartProps) {
-  const chartData = data.map((item, index) => ({
+  const chartData = data.map((item) => ({
     name: item.label,
     value: item.minutes,
-    fill: `var(--color-chart-${(index % 5) + 1})`,
-  }))
+  }));
 
   const chartConfig = data.reduce((acc, item, index) => {
-    const key = `chart-${(index % 5) + 1}`;
     acc[item.label] = {
       label: item.label,
-      color: `hsl(var(--${key}))`,
+      color: COLORS[index % COLORS.length],
     };
     return acc;
   }, {} as ChartConfig);
 
 
   return (
-    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[160px]">
-      <ResponsiveContainer width="100%" height={160}>
+    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[180px]">
+      <ResponsiveContainer width="100%" height={180}>
         <RechartsPieChart>
           <ChartTooltip
             cursor={false}
@@ -46,8 +52,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
             data={chartData}
             dataKey="value"
             nameKey="name"
-            innerRadius={45}
-            outerRadius={70}
+            innerRadius={50}
+            outerRadius={80}
             strokeWidth={2}
             labelLine={false}
             label={({
@@ -67,8 +73,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
                 <text
                   x={x}
                   y={y}
-                  fill="hsl(var(--card))"
-                  className="text-[11px] font-bold"
+                  fill="hsl(var(--card-foreground))"
+                  className="text-xs font-bold"
                   textAnchor="middle"
                   dominantBaseline="central"
                 >
@@ -77,6 +83,9 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
               )
             }}
           >
+            {chartData.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+            ))}
           </Pie>
         </RechartsPieChart>
       </ResponsiveContainer>

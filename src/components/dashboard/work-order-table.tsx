@@ -23,7 +23,7 @@ export function WorkOrderTable({ data, showActualQty = false }: WorkOrderTablePr
   return (
       <ScrollArea className="h-full">
         <Table>
-          <TableHeader className="sticky top-0 bg-card z-10">
+          <TableHeader className="sticky top-0 bg-secondary/50 backdrop-blur-sm z-10">
             <TableRow>
               <TableHead className="w-[120px] font-bold text-base">SPK</TableHead>
               <TableHead className="w-[120px] font-bold text-base">Article</TableHead>
@@ -36,16 +36,16 @@ export function WorkOrderTable({ data, showActualQty = false }: WorkOrderTablePr
             {data.length > 0 ? (
               data.map((item, index) => (
                 <TableRow key={`${item.spk}-${index}`} className="text-sm">
-                  <TableCell className="font-medium py-1">{item.spk}</TableCell>
-                   <TableCell className="font-medium py-1">{item.article}</TableCell>
-                  <TableCell className="max-w-[200px] truncate text-muted-foreground py-1" title={item.deskripsi}>
+                  <TableCell className="font-medium py-1.5">{item.spk}</TableCell>
+                   <TableCell className="font-medium py-1.5">{item.article}</TableCell>
+                  <TableCell className="max-w-[200px] truncate text-muted-foreground text-xs py-1.5" title={item.deskripsi}>
                     {item.deskripsi}
                   </TableCell>
-                  <TableCell className="text-right font-mono font-semibold py-1">
+                  <TableCell className="text-right font-mono font-semibold py-1.5">
                     {formatNumber(item.qty)}
                   </TableCell>
                   {showActualQty && (
-                    <TableCell className="text-right font-mono font-semibold py-1 text-green-600">
+                    <TableCell className="text-right font-mono font-semibold py-1.5 text-green-400">
                         {formatNumber(item.qtyAktual)}
                     </TableCell>
                   )}

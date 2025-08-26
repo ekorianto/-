@@ -28,16 +28,16 @@ export function DowntimeAnalysis({ downtime }: DowntimeAnalysisProps) {
   return (
     <Card className="border-none shadow-none bg-transparent">
       <CardHeader className="p-2">
-        <CardTitle className="flex items-center gap-2 text-lg font-bold">
-          <Wrench className="h-6 w-6" /> Downtime Analysis
+        <CardTitle className="flex items-center gap-3 text-lg font-bold">
+          <Wrench className="h-6 w-6 text-primary" /> Downtime Analysis
         </CardTitle>
-         <CardDescription>
+         <CardDescription className="text-base">
            Total: <strong className="text-2xl font-bold text-foreground">{formatNumber(downtime.total)}</strong> min
         </CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         <DowntimeChart data={downtimeChartData} />
-         <ScrollArea className="h-[140px] mt-4">
+         <ScrollArea className="h-[150px] mt-4">
           <Table>
             <TableHeader>
               <TableRow>

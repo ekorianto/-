@@ -17,7 +17,7 @@ function formatNumber(num: number) {
 }
 
 const LineCard = ({ title, data, icon, color, showActualQty = false }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string, showActualQty?: boolean }) => (
-    <Card className="flex flex-col h-full border-t-4" style={{ borderTopColor: color }}>
+    <Card className="flex flex-col h-full bg-secondary/30 backdrop-blur-sm border-secondary shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
         <CardHeader>
             <CardTitle className="flex items-center gap-3 text-lg font-bold" style={{ color }}>
                 {icon} {title}
@@ -53,39 +53,47 @@ const DashboardContent = () => {
 
   if (loading || !data) {
     return (
-      <div className="flex-1 p-6 grid grid-cols-2 grid-rows-1 gap-6">
-          <Card className="flex flex-col">
-            <CardHeader><CardTitle><Skeleton className="h-8 w-52" /></CardTitle></CardHeader>
-            <CardContent className="flex-1 grid grid-cols-1 gap-4"><Skeleton className="h-full w-full" /><Skeleton className="h-full w-full" /><Skeleton className="h-full w-full" /></CardContent>
-          </Card>
-          <Card className="flex flex-col">
-            <CardHeader><CardTitle><Skeleton className="h-8 w-52" /></CardTitle></CardHeader>
-            <CardContent className="flex-1 grid grid-cols-1 gap-4"><Skeleton className="h-full w-full" /><Skeleton className="h-full w-full" /><Skeleton className="h-full w-full" /></CardContent>
-          </Card>
+      <div className="flex-1 p-6 grid grid-cols-1 md:grid-cols-2 gap-6 animate-pulse">
+          <div className="flex flex-col gap-6">
+              <Skeleton className="h-10 w-1/3" />
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Skeleton className="h-80 rounded-lg" />
+                <Skeleton className="h-80 rounded-lg" />
+                <Skeleton className="h-80 rounded-lg" />
+              </div>
+          </div>
+           <div className="flex flex-col gap-6">
+              <Skeleton className="h-10 w-1/3" />
+              <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Skeleton className="h-80 rounded-lg" />
+                <Skeleton className="h-80 rounded-lg" />
+                <Skeleton className="h-80 rounded-lg" />
+              </div>
+          </div>
       </div>
     );
   }
 
   return (
-    <main className="flex-1 p-6 grid grid-cols-2 grid-rows-1 gap-6 overflow-hidden">
-      {/* Kolom Kiri: In Progress */}
-      <div className="flex flex-col gap-6">
-          <h2 className="text-2xl font-bold flex items-center gap-3">
-              <Activity className="h-7 w-7" /> Work Orders In Progress
+    <main className="flex-1 p-6 grid grid-cols-1 gap-8 overflow-hidden">
+      {/* Baris Atas: In Progress */}
+      <div className="flex flex-col gap-4">
+          <h2 className="text-2xl font-bold flex items-center gap-3 text-foreground/90">
+              <Activity className="h-7 w-7 text-primary" /> Work Orders In Progress
           </h2>
-          <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-6">
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6">
             <LineCard title="Lasting" data={data.inProgress.lasting} icon={<TrendingUp className="h-6 w-6" />} color="hsl(var(--chart-1))" showActualQty={true} />
             <LineCard title="PU Pouring" data={data.inProgress.puPouring} icon={<Droplets className="h-6 w-6" />} color="hsl(var(--chart-2))" showActualQty={true}/>
             <LineCard title="Packing" data={data.inProgress.packing} icon={<Box className="h-6 w-6" />} color="hsl(var(--chart-3))" showActualQty={true}/>
           </div>
       </div>
 
-      {/* Kolom Kanan: Queue */}
-      <div className="flex flex-col gap-6">
-          <h2 className="text-2xl font-bold flex items-center gap-3">
-              <ListTodo className="h-7 w-7" /> Production Queue
+      {/* Baris Bawah: Queue */}
+      <div className="flex flex-col gap-4">
+          <h2 className="text-2xl font-bold flex items-center gap-3 text-foreground/90">
+              <ListTodo className="h-7 w-7 text-primary" /> Production Queue
           </h2>
-          <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-6">
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-6">
             <LineCard title="Lasting" data={data.queue.lasting} icon={<Clock className="h-6 w-6" />} color="hsl(var(--chart-1))" />
             <LineCard title="PU Pouring" data={data.queue.puPouring} icon={<Clock className="h-6 w-6" />} color="hsl(var(--chart-2))" />
             <LineCard title="Packing" data={data.queue.packing} icon={<Clock className="h-6 w-6" />} color="hsl(var(--chart-3))" />
@@ -110,21 +118,21 @@ const SidebarContent = () => {
   }, []);
 
   return (
-    <div className="flex h-full flex-col gap-4 bg-card p-4">
-      <div className="flex items-center gap-3 border-b pb-4">
-        <HardHat className="h-10 w-10 text-primary" />
+    <div className="flex h-full flex-col gap-6 bg-card p-6 border-r border-border/20 shadow-2xl">
+      <div className="flex items-center gap-4 border-b border-border/20 pb-4">
+        <HardHat className="h-12 w-12 text-primary" />
         <h1 className="text-xl font-bold tracking-tight text-primary">
           GOLDEN SHENZHEN SAFETY INDONESIA
         </h1>
       </div>
-      <div className="flex flex-1 flex-col gap-4 overflow-auto">
-        <h2 className="text-lg font-bold text-muted-foreground">REALTIME OUTPUT</h2>
+      <div className="flex flex-1 flex-col gap-6 overflow-auto">
+        <h2 className="text-lg font-semibold text-muted-foreground tracking-wider">REALTIME OUTPUT</h2>
         {!data ? (
-          <>
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
-          </>
+          <div className="flex flex-col gap-4 animate-pulse">
+            <Skeleton className="h-32 w-full rounded-lg" />
+            <Skeleton className="h-32 w-full rounded-lg" />
+            <Skeleton className="h-32 w-full rounded-lg" />
+          </div>
         ) : (
           <>
             <MetricCard
@@ -148,7 +156,7 @@ const SidebarContent = () => {
           </>
         )}
         <div className="mt-auto">
-          {!data ? <Skeleton className="h-64 w-full" /> : <DowntimeAnalysis downtime={data.downtime} />}
+          {!data ? <Skeleton className="h-64 w-full rounded-lg" /> : <DowntimeAnalysis downtime={data.downtime} />}
         </div>
       </div>
     </div>
@@ -157,12 +165,12 @@ const SidebarContent = () => {
 
 export default function Home() {
   return (
-    <div className="grid h-screen w-full grid-cols-[380px_1fr] overflow-hidden">
-      <div className="border-r bg-card">
+    <div className="grid h-screen w-full grid-cols-[420px_1fr] overflow-hidden bg-background">
+      <aside className="border-r bg-card">
         <SidebarContent />
-      </div>
+      </aside>
       <div className="flex flex-col h-full overflow-hidden bg-background">
-        <header className="flex h-20 items-center gap-4 border-b bg-card px-6">
+        <header className="flex h-20 items-center gap-4 border-b border-border/20 bg-card/50 backdrop-blur-sm px-6 sticky top-0 z-10">
            <div className="flex items-center gap-3">
               <h1 className="text-2xl font-bold tracking-tight">
                 Production Dashboard
