@@ -24,16 +24,16 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
         <Table>
           <TableHeader className="sticky top-0 bg-card z-10">
             <TableRow>
-              <TableHead className="w-[100px] font-bold">SPK</TableHead>
-              <TableHead className="w-[100px] font-bold">Article</TableHead>
-              <TableHead className="font-bold">Deskripsi</TableHead>
-              <TableHead className="text-right font-bold">Qty</TableHead>
+              <TableHead className="w-[100px] font-bold text-[14px]">SPK</TableHead>
+              <TableHead className="w-[100px] font-bold text-[14px]">Article</TableHead>
+              <TableHead className="font-bold text-[14px]">Deskripsi</TableHead>
+              <TableHead className="text-right font-bold text-[14px]">Qty</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.length > 0 ? (
               data.map((item, index) => (
-                <TableRow key={`${item.spk}-${index}`} className="text-xs">
+                <TableRow key={`${item.spk}-${index}`} className="text-[12px]">
                   <TableCell className="font-medium py-1">{item.spk}</TableCell>
                    <TableCell className="font-medium py-1">{item.article}</TableCell>
                   <TableCell className="max-w-[150px] truncate text-muted-foreground py-1" title={item.deskripsi}>
@@ -48,7 +48,7 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
               <TableRow>
                 <TableCell
                   colSpan={4}
-                  className="h-24 text-center text-muted-foreground"
+                  className="h-24 text-center text-muted-foreground text-[12px]"
                 >
                   Tidak ada data untuk ditampilkan.
                 </TableCell>

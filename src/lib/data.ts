@@ -38,6 +38,8 @@ export async function getDashboardData(): Promise<DashboardData> {
   const inProgress: DashboardData['inProgress'] = { lasting: [], puPouring: [], packing: [] };
   const queue: DashboardData['queue'] = { lasting: [], puPouring: [], packing: [] };
   const downtimeMap: { [key: string]: number } = {};
+  
+  const kpiData: DashboardData['kpi'] = { lasting: 0, puPouring: 0, packing: 0 };
 
   rows.forEach(row => {
     const line = row[colIndex['Line Produksi']]?.toString().trim();
@@ -45,44 +47,46 @@ export async function getDashboardData(): Promise<DashboardData> {
     const article = row[colIndex['ARTICLE']];
     const deskripsi = row[colIndex['DESKRIPSI']];
     const qtySpk = parseInt(row[colIndex['Qty SPK']]) || 0;
-    const outputAktual = parseInt(row[colIndex['Output Aktual']]) || 0;
     const downtime = parseFloat(row[colIndex['Waktu Downtime']]) || 0;
-    const keterangan = row[colIndex['Keterangan']]?.toString().trim() || 'Tidak ada keterangan';
+    const keterangan = row[colIndex['Keterangan']]?.toString().trim();
     const status = row[colIndex['Status SPK']]?.toString().trim();
 
-    if (downtime > 0 && keterangan) {
+    if (downtime > 0 && keterangan && keterangan !== '') {
       downtimeMap[keterangan] = (downtimeMap[keterangan] || 0) + downtime;
     }
 
     const item = { spk, article, deskripsi, qty: qtySpk };
 
-    const isInProgress = status === 'In Proses' || (outputAktual > 0 && outputAktual < qtySpk);
-    const isQueue = status === 'SPK Queue' || outputAktual === 0;
+    const isInProgress = status === 'In Proses';
+    const isQueue = status === 'SPK Queue';
 
     if (line === 'Lasting') {
-      if (isInProgress) inProgress.lasting.push(item);
+      if (isInProgress) {
+        inProgress.lasting.push(item);
+        kpiData.lasting += qtySpk;
+      }
       if (isQueue) queue.lasting.push(item);
     } else if (line === 'Pu Puoring' || line === 'PU Pouring') {
-      if (isInProgress) inProgress.puPouring.push(item);
+      if (isInProgress) {
+        inProgress.puPouring.push(item);
+        kpiData.puPouring += qtySpk;
+      }
       if (isQueue) queue.puPouring.push(item);
     } else if (line === 'Packing') {
-      if (isInProgress) inProgress.packing.push(item);
+      if (isInProgress) {
+        inProgress.packing.push(item);
+        kpiData.packing += qtySpk;
+      }
       if (isQueue) queue.packing.push(item);
     }
   });
-
-  const kpi = {
-    lasting: inProgress.lasting.reduce((sum, i) => sum + i.qty, 0),
-    puPouring: inProgress.puPouring.reduce((sum, i) => sum + i.qty, 0),
-    packing: inProgress.packing.reduce((sum, i) => sum + i.qty, 0),
-  };
 
   const downtimeLabels = Object.keys(downtimeMap);
   const downtimeData = Object.values(downtimeMap);
   const downtimeTotal = downtimeData.reduce((sum, val) => sum + val, 0);
 
   return {
-    kpi,
+    kpi: kpiData,
     inProgress,
     queue,
     downtime: {

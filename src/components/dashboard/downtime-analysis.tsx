@@ -27,7 +27,7 @@ export function DowntimeAnalysis({ downtime }: DowntimeAnalysisProps) {
   return (
     <Card className="border-none shadow-none bg-transparent">
       <CardHeader className="p-2">
-        <CardTitle className="flex items-center gap-2 text-md font-bold">
+        <CardTitle className="flex items-center gap-2 text-[16px] font-bold">
           <Wrench className="h-5 w-5" /> Downtime Analysis
         </CardTitle>
          <CardDescription>
@@ -40,15 +40,15 @@ export function DowntimeAnalysis({ downtime }: DowntimeAnalysisProps) {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="h-8 font-bold">Keterangan</TableHead>
-                <TableHead className="h-8 text-right font-bold">Menit</TableHead>
+                <TableHead className="h-8 font-bold text-[14px]">Keterangan</TableHead>
+                <TableHead className="h-8 text-right font-bold text-[14px]">Menit</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {downtime.labels.map((label, index) => (
                 <TableRow key={index}>
-                  <TableCell className="py-1 font-medium">{label}</TableCell>
-                  <TableCell className="py-1 text-right font-mono">
+                  <TableCell className="py-1 font-medium text-[12px]">{label}</TableCell>
+                  <TableCell className="py-1 text-right font-mono text-[12px]">
                     {formatNumber(downtime.data[index])}
                   </TableCell>
                 </TableRow>

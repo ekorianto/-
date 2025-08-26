@@ -18,7 +18,7 @@ function formatNumber(num: number) {
 const LineCard = ({ title, data, icon, color }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string }) => (
     <Card className="flex flex-col h-full border-l-4" style={{ borderLeftColor: color }}>
         <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base font-bold">
+            <CardTitle className="flex items-center gap-2 text-lg font-bold">
                 {icon} {title}
             </CardTitle>
         </CardHeader>
@@ -65,13 +65,13 @@ const DashboardContent = () => {
   }
 
   return (
-    <main className="flex-1 p-4 grid grid-cols-2 grid-rows-1 gap-4 overflow-hidden">
+    <main className="flex-1 p-6 grid grid-cols-2 grid-rows-1 gap-6 overflow-hidden">
       {/* Kolom Kiri: In Progress */}
-      <div className="flex flex-col gap-4">
-          <h2 className="text-xl font-bold flex items-center gap-2">
+      <div className="flex flex-col gap-6">
+          <h2 className="text-[16px] font-bold flex items-center gap-2">
               <Activity className="h-6 w-6" /> Work Orders In Progress
           </h2>
-          <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-4">
+          <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-6">
             <LineCard title="Lasting" data={data.inProgress.lasting} icon={<TrendingUp className="h-5 w-5" />} color="hsl(var(--chart-1))" />
             <LineCard title="PU Pouring" data={data.inProgress.puPouring} icon={<TrendingUp className="h-5 w-5" />} color="hsl(var(--chart-2))" />
             <LineCard title="Packing" data={data.inProgress.packing} icon={<TrendingUp className="h-5 w-5" />} color="hsl(var(--chart-3))" />
@@ -79,11 +79,11 @@ const DashboardContent = () => {
       </div>
 
       {/* Kolom Kanan: Queue */}
-      <div className="flex flex-col gap-4">
-          <h2 className="text-xl font-bold flex items-center gap-2">
+      <div className="flex flex-col gap-6">
+          <h2 className="text-[16px] font-bold flex items-center gap-2">
               <ListTodo className="h-6 w-6" /> Production Queue
           </h2>
-          <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-4">
+          <div className="flex-1 grid grid-cols-1 grid-rows-3 gap-6">
             <LineCard title="Lasting" data={data.queue.lasting} icon={<Clock className="h-5 w-5" />} color="hsl(var(--chart-1))" />
             <LineCard title="PU Pouring" data={data.queue.puPouring} icon={<Clock className="h-5 w-5" />} color="hsl(var(--chart-2))" />
             <LineCard title="Packing" data={data.queue.packing} icon={<Clock className="h-5 w-5" />} color="hsl(var(--chart-3))" />
@@ -111,12 +111,12 @@ const SidebarContent = () => {
     <div className="flex h-full flex-col gap-4 bg-card p-4">
       <div className="flex items-center gap-3 border-b pb-4">
         <Factory className="h-8 w-8 text-primary" />
-        <h1 className="text-lg font-bold tracking-tight">
+        <h1 className="text-xl font-bold tracking-tight">
           GOLDEN SHENZHEN SAFETY INDONESIA
         </h1>
       </div>
       <div className="flex flex-1 flex-col gap-4 overflow-auto">
-        <h2 className="text-base font-bold text-muted-foreground">KPI IN PROGRESS</h2>
+        <h2 className="text-[16px] font-bold text-muted-foreground">KPI IN PROGRESS</h2>
         {!data ? (
           <>
             <Skeleton className="h-24 w-full" />
@@ -155,7 +155,7 @@ const SidebarContent = () => {
 
 export default function Home() {
   return (
-    <div className="grid h-screen w-full grid-cols-[350px_1fr] overflow-hidden">
+    <div className="grid h-screen w-full grid-cols-[380px_1fr] overflow-hidden">
       <div className="border-r bg-card">
         <SidebarContent />
       </div>
