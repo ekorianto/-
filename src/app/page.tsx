@@ -10,6 +10,7 @@ import { DowntimeAnalysis } from '@/components/dashboard/downtime-analysis';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { WorkOrderTable } from '@/components/dashboard/work-order-table';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ThemeToggle } from '@/components/dashboard/theme-toggle';
 
 function formatNumber(num: number) {
   if (typeof num !== 'number' || isNaN(num)) return '0';
@@ -179,6 +180,9 @@ export default function Home() {
                 Real-time Production Line Performance Analysis
               </p>
            </div>
+           <div className="ml-auto">
+              <ThemeToggle />
+            </div>
         </header>
         <DashboardContent />
       </div>
