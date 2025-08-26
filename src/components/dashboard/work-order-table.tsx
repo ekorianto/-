@@ -19,9 +19,9 @@ function formatNumber(num: number) {
 
 export function WorkOrderTable({ data }: WorkOrderTableProps) {
   return (
-      <ScrollArea className="h-[250px] rounded-md border">
+      <ScrollArea className="h-[300px] rounded-md">
         <Table>
-          <TableHeader>
+          <TableHeader className="sticky top-0 bg-card">
             <TableRow>
               <TableHead className="w-[120px]">SPK</TableHead>
               <TableHead>Deskripsi</TableHead>

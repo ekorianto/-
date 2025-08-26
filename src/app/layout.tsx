@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Production Pulse',
+  title: 'GSSI Pulse',
   description: 'Production Line Performance Analysis Dashboard',
 };
 

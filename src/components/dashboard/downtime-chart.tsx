@@ -7,8 +7,6 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent
 } from "@/components/ui/chart"
 
 interface DowntimeChartProps {
@@ -36,8 +34,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
 
 
   return (
-    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
-      <ResponsiveContainer width="100%" height={250}>
+    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[180px]">
+      <ResponsiveContainer width="100%" height={180}>
         <RechartsPieChart>
           <ChartTooltip
             cursor={false}
@@ -47,19 +45,21 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
             data={chartData}
             dataKey="value"
             nameKey="name"
-            innerRadius={60}
-            strokeWidth={5}
+            innerRadius={40}
+            outerRadius={60}
+            strokeWidth={2}
             labelLine={false}
             label={({
               cy,
               midAngle,
               innerRadius,
               outerRadius,
-              value,
+              percent,
               index
             }) => {
+               if (percent < 0.05) return null; // Hide small labels
               const RADIAN = Math.PI / 180
-              const radius = 15 + innerRadius + (outerRadius - innerRadius)
+              const radius = innerRadius + (outerRadius - innerRadius) * 0.5
               const x = cy + radius * Math.cos(-midAngle * RADIAN)
               const y = cy + radius * Math.sin(-midAngle * RADIAN)
 
@@ -67,11 +67,12 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
                 <text
                   x={x}
                   y={y}
-                  className="fill-muted-foreground text-xs"
-                  textAnchor={x > cy ? 'start' : 'end'}
+                  fill="white"
+                  className="text-[10px] font-bold"
+                  textAnchor="middle"
                   dominantBaseline="central"
                 >
-                  {chartData[index].name.length > 15 ? chartData[index].name.substring(0,12)+'...' : chartData[index].name} ({value})
+                  {`${(percent * 100).toFixed(0)}%`}
                 </text>
               )
             }}
