@@ -3,6 +3,7 @@ export type WorkOrder = {
   article: string;
   deskripsi: string;
   qty: number;
+  qtyAktual: number;
 };
 
 export type DashboardData = {

@@ -10,12 +10,8 @@ import { getGoogleSheetData } from '@/lib/google-sheets';
  * @returns {Promise<DashboardData>} Data yang telah diproses untuk ditampilkan di dasbor.
  */
 export async function getDashboardData(): Promise<DashboardData> {
-  // Panggil fungsi yang mengambil data dari Google Sheets.
-  // Kode ini akan berfungsi setelah Anda mengkonfigurasi kredensial.
   const rawData = await getGoogleSheetData();
 
-  // Jika data tidak dapat diambil (misalnya, kredensial salah),
-  // kita kembalikan struktur data kosong untuk mencegah error di UI.
   if (!rawData || rawData.length === 0) {
     console.error("Tidak ada data yang diterima dari Google Sheets.");
     return {
@@ -26,7 +22,6 @@ export async function getDashboardData(): Promise<DashboardData> {
     };
   }
 
-  // Bagian ini memproses data mentah dari spreadsheet menjadi format yang dibutuhkan oleh dasbor.
   const headers = rawData[0];
   const rows = rawData.slice(1);
 
@@ -47,6 +42,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     const article = row[colIndex['ARTICLE']];
     const deskripsi = row[colIndex['DESKRIPSI']];
     const qtySpk = parseInt(row[colIndex['Qty SPK']]) || 0;
+    const qtyAktual = parseInt(row[colIndex['Output Aktual']]) || 0;
     const downtime = parseFloat(row[colIndex['Waktu Downtime']]) || 0;
     const keterangan = row[colIndex['Keterangan']]?.toString().trim();
     const status = row[colIndex['Status SPK']]?.toString().trim();
@@ -55,7 +51,7 @@ export async function getDashboardData(): Promise<DashboardData> {
       downtimeMap[keterangan] = (downtimeMap[keterangan] || 0) + downtime;
     }
 
-    const item = { spk, article, deskripsi, qty: qtySpk };
+    const item = { spk, article, deskripsi, qty: qtySpk, qtyAktual };
 
     const isInProgress = status === 'In Proses';
     const isQueue = status === 'SPK Queue';
@@ -63,19 +59,19 @@ export async function getDashboardData(): Promise<DashboardData> {
     if (line === 'Lasting') {
       if (isInProgress) {
         inProgress.lasting.push(item);
-        kpiData.lasting += qtySpk;
+        kpiData.lasting += qtyAktual;
       }
       if (isQueue) queue.lasting.push(item);
     } else if (line === 'Pu Puoring' || line === 'PU Pouring') {
       if (isInProgress) {
         inProgress.puPouring.push(item);
-        kpiData.puPouring += qtySpk;
+        kpiData.puPouring += qtyAktual;
       }
       if (isQueue) queue.puPouring.push(item);
     } else if (line === 'Packing') {
       if (isInProgress) {
         inProgress.packing.push(item);
-        kpiData.packing += qtySpk;
+        kpiData.packing += qtyAktual;
       }
       if (isQueue) queue.packing.push(item);
     }
