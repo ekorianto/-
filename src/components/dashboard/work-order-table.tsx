@@ -6,10 +6,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import type { WorkOrder } from '@/lib/types';
 
 interface WorkOrderTableProps {
-  title: string;
   data: WorkOrder[];
 }
 
@@ -17,15 +17,13 @@ function formatNumber(num: number) {
   return new Intl.NumberFormat('en-US').format(num);
 }
 
-export function WorkOrderTable({ title, data }: WorkOrderTableProps) {
+export function WorkOrderTable({ data }: WorkOrderTableProps) {
   return (
-    <div className="border-t p-4 first:border-t-0">
-      <h3 className="mb-2 font-semibold text-primary">{title}</h3>
-      <div className="rounded-md border">
+      <ScrollArea className="h-[250px] rounded-md border">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[100px]">SPK</TableHead>
+              <TableHead className="w-[120px]">SPK</TableHead>
               <TableHead>Deskripsi</TableHead>
               <TableHead className="text-right">Qty</TableHead>
             </TableRow>
@@ -33,12 +31,12 @@ export function WorkOrderTable({ title, data }: WorkOrderTableProps) {
           <TableBody>
             {data.length > 0 ? (
               data.map((item, index) => (
-                <TableRow key={`${title}-row-${index}`}>
+                <TableRow key={`${item.spk}-${index}`}>
                   <TableCell className="font-medium">{item.spk}</TableCell>
-                  <TableCell className="max-w-[150px] truncate text-muted-foreground">
+                  <TableCell className="max-w-[200px] truncate text-muted-foreground" title={item.deskripsi}>
                     {item.deskripsi}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right font-mono">
                     {formatNumber(item.qty)}
                   </TableCell>
                 </TableRow>
@@ -49,13 +47,12 @@ export function WorkOrderTable({ title, data }: WorkOrderTableProps) {
                   colSpan={3}
                   className="h-24 text-center text-muted-foreground"
                 >
-                  No data available
+                  Tidak ada data untuk ditampilkan.
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
         </Table>
-      </div>
-    </div>
+      </ScrollArea>
   );
 }

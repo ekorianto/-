@@ -1,11 +1,12 @@
-import { Factory, Footprints, Droplets, Box, RefreshCw, ListOrdered } from 'lucide-react';
+import { Factory, TrendingUp, PackageCheck, ListTodo, Wrench, BrainCircuit } from 'lucide-react';
 import { getDashboardData } from '@/lib/data';
 import type { DashboardData } from '@/lib/types';
 import { ThemeToggle } from '@/components/dashboard/theme-toggle';
 import { MetricCard } from '@/components/dashboard/metric-card';
-import { WorkOrderTable } from '@/components/dashboard/work-order-table';
 import { DowntimeAnalysis } from '@/components/dashboard/downtime-analysis';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { WorkOrderTable } from '@/components/dashboard/work-order-table';
 
 function formatNumber(num: number) {
   return new Intl.NumberFormat('en-US').format(num);
@@ -32,61 +33,90 @@ export default async function Home() {
       </header>
 
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
-        <div className="grid gap-4 md:grid-cols-3">
-          <MetricCard
-            title="Line Lasting"
-            value={formatNumber(data.kpi.lasting)}
-            icon={<Footprints className="h-5 w-5 text-muted-foreground" />}
-          />
-          <MetricCard
-            title="Line PU Pouring"
-            value={formatNumber(data.kpi.puPouring)}
-            icon={<Droplets className="h-5 w-5 text-muted-foreground" />}
-          />
-          <MetricCard
-            title="Line Packing"
-            value={formatNumber(data.kpi.packing)}
-            icon={<Box className="h-5 w-5 text-muted-foreground" />}
-          />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8">
+            <MetricCard
+                title="Total In Progress: Lasting"
+                value={formatNumber(data.kpi.lasting)}
+                icon={<TrendingUp className="h-5 w-5 text-muted-foreground" />}
+                description="Total Qty SPK di line Lasting"
+            />
+            <MetricCard
+                title="Total In Progress: PU Pouring"
+                value={formatNumber(data.kpi.puPouring)}
+                icon={<TrendingUp className="h-5 w-5 text-muted-foreground" />}
+                description="Total Qty SPK di line PU Pouring"
+            />
+            <MetricCard
+                title="Total In Progress: Packing"
+                value={formatNumber(data.kpi.packing)}
+                icon={<TrendingUp className="h-5 w-5 text-muted-foreground" />}
+                description="Total Qty SPK di line Packing"
+            />
         </div>
 
-        <div className="grid gap-4 md:gap-8 lg:grid-cols-3">
-          <div className="flex flex-col gap-4">
-            <Card className="flex h-full flex-col">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <RefreshCw className="h-5 w-5" /> In Progress
-                </CardTitle>
-                <CardDescription>
-                  Work orders currently in production.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow p-0">
-                <WorkOrderTable title="Lasting" data={data.inProgress.lasting} />
-                <WorkOrderTable title="PU Pouring" data={data.inProgress.puPouring} />
-                <WorkOrderTable title="Packing" data={data.inProgress.packing} />
-              </CardContent>
-            </Card>
+        <div className="grid grid-cols-1 gap-4 md:gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <div className="grid gap-4 md:gap-8">
+               <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                        <PackageCheck className="h-5 w-5" /> Work Orders In Progress
+                    </CardTitle>
+                    <CardDescription>
+                        Daftar SPK yang sedang berjalan di setiap lini produksi.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Tabs defaultValue="lasting">
+                        <TabsList className="grid w-full grid-cols-3">
+                            <TabsTrigger value="lasting">Lasting</TabsTrigger>
+                            <TabsTrigger value="pu-pouring">PU Pouring</TabsTrigger>
+                            <TabsTrigger value="packing">Packing</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="lasting">
+                            <WorkOrderTable data={data.inProgress.lasting} />
+                        </TabsContent>
+                        <TabsContent value="pu-pouring">
+                            <WorkOrderTable data={data.inProgress.puPouring} />
+                        </TabsContent>
+                        <TabsContent value="packing">
+                            <WorkOrderTable data={data.inProgress.packing} />
+                        </TabsContent>
+                    </Tabs>
+                </CardContent>
+               </Card>
+               <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                        <ListTodo className="h-5 w-5" /> Production Queue
+                    </CardTitle>
+                    <CardDescription>
+                        Daftar SPK yang akan masuk dalam antrian produksi.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Tabs defaultValue="lasting">
+                        <TabsList className="grid w-full grid-cols-3">
+                            <TabsTrigger value="lasting">Lasting</TabsTrigger>
+                            <TabsTrigger value="pu-pouring">PU Pouring</TabsTrigger>
+                            <TabsTrigger value="packing">Packing</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="lasting">
+                            <WorkOrderTable data={data.queue.lasting} />
+                        </TabsContent>
+                        <TabsContent value="pu-pouring">
+                            <WorkOrderTable data={data.queue.puPouring} />
+                        </TabsContent>
+                        <TabsContent value="packing">
+                             <WorkOrderTable data={data.queue.packing} />
+                        </TabsContent>
+                    </Tabs>
+                </CardContent>
+               </Card>
+            </div>
           </div>
-
-          <div className="flex flex-col gap-4">
-            <Card className="flex h-full flex-col">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <ListOrdered className="h-5 w-5" /> Production Queue
-                </CardTitle>
-                <CardDescription>Upcoming work orders.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow p-0">
-                <WorkOrderTable title="Lasting" data={data.queue.lasting} />
-                <WorkOrderTable title="PU Pouring" data={data.queue.puPouring} />
-                <WorkOrderTable title="Packing" data={data.queue.packing} />
-              </CardContent>
-            </Card>
-          </div>
-
           <div className="flex flex-col gap-4 md:gap-8">
-            <DowntimeAnalysis downtime={data.downtime} />
+             <DowntimeAnalysis downtime={data.downtime} />
           </div>
         </div>
       </main>
