@@ -57,7 +57,7 @@ const DashboardContent = () => {
       <div className="flex-1 p-6 grid grid-cols-1 gap-8 animate-pulse">
           <div className="flex flex-col gap-6">
               <Skeleton className="h-10 w-1/3" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-6">
                 <Skeleton className="h-48 rounded-lg" />
                 <Skeleton className="h-48 rounded-lg" />
                 <Skeleton className="h-48 rounded-lg" />
@@ -65,7 +65,7 @@ const DashboardContent = () => {
           </div>
            <div className="flex flex-col gap-6">
               <Skeleton className="h-10 w-1/3" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-6">
                 <Skeleton className="h-64 rounded-lg" />
                 <Skeleton className="h-64 rounded-lg" />
                 <Skeleton className="h-64 rounded-lg" />
@@ -76,13 +76,13 @@ const DashboardContent = () => {
   }
 
   return (
-    <main className="flex-1 p-6 grid grid-cols-1 gap-8 overflow-hidden">
+    <main className="flex-1 p-6 grid grid-cols-1 gap-8 overflow-y-auto">
       {/* Baris Atas: In Progress */}
       <div className="flex flex-col gap-4">
           <h2 className="text-2xl font-bold flex items-center gap-3 text-foreground/90">
               <Activity className="h-7 w-7 text-primary" /> Work Orders In Progress
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             <LineCard title="Lasting" data={data.inProgress.lasting} icon={<TrendingUp className="h-6 w-6" />} color="hsl(var(--chart-1))" showActualQty={true} />
             <LineCard title="PU Pouring" data={data.inProgress.puPouring} icon={<Droplets className="h-6 w-6" />} color="hsl(var(--chart-2))" showActualQty={true}/>
             <LineCard title="Packing" data={data.inProgress.packing} icon={<Box className="h-6 w-6" />} color="hsl(var(--chart-3))" showActualQty={true}/>
@@ -94,7 +94,7 @@ const DashboardContent = () => {
           <h2 className="text-2xl font-bold flex items-center gap-3 text-foreground/90">
               <ListTodo className="h-7 w-7 text-primary" /> Production Queue
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6">
             <LineCard title="Lasting" data={data.queue.lasting} icon={<Clock className="h-6 w-6" />} color="hsl(var(--chart-1))" />
             <LineCard title="PU Pouring" data={data.queue.puPouring} icon={<Clock className="h-6 w-6" />} color="hsl(var(--chart-2))" />
             <LineCard title="Packing" data={data.queue.packing} icon={<Clock className="h-6 w-6" />} color="hsl(var(--chart-3))" />
