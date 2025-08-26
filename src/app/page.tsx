@@ -20,13 +20,6 @@ function formatNumber(num: number) {
 
 const LineCard = ({ title, data, icon, color, showActualQty = false }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string, showActualQty?: boolean }) => {
     
-    // Aggregate data for the progress chart, only if it's an "In Progress" card
-    const chartData = showActualQty && data.length > 0 ? data.reduce((acc, order) => {
-        acc.qty += order.qty;
-        acc.qtyAktual += order.qtyAktual;
-        return acc;
-    }, { qty: 0, qtyAktual: 0 }) : null;
-
     return (
         <Card className="flex flex-col h-full bg-secondary/30 backdrop-blur-sm border-secondary shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
             <CardHeader>
@@ -36,15 +29,6 @@ const LineCard = ({ title, data, icon, color, showActualQty = false }: { title: 
             </CardHeader>
             <CardContent className="flex-grow flex flex-col gap-4">
                 <WorkOrderTable data={data} showActualQty={showActualQty} />
-                {chartData && chartData.qty > 0 && (
-                    <div className="mt-auto pt-2 border-t border-border/20">
-                         <ProgressChart 
-                            qtySpk={chartData.qty} 
-                            qtyAktual={chartData.qtyAktual} 
-                            color={color} 
-                         />
-                    </div>
-                )}
             </CardContent>
         </Card>
     );
@@ -138,6 +122,18 @@ const SidebarContent = () => {
     return () => clearInterval(intervalId);
   }, []);
 
+  const calculateProgress = (workOrders: WorkOrder[]) => {
+    if (!workOrders || workOrders.length === 0) {
+      return null;
+    }
+    return workOrders.reduce((acc, order) => {
+      acc.qtySpk += order.qty;
+      acc.qtyAktual += order.qtyAktual;
+      return acc;
+    }, { qtySpk: 0, qtyAktual: 0 });
+  };
+
+
   return (
     <div className="flex h-full flex-col gap-6 bg-card p-6 border-r border-border/20 shadow-2xl">
       <div className="flex items-center gap-4 border-b border-border/20 pb-4">
@@ -150,9 +146,9 @@ const SidebarContent = () => {
         <h2 className="text-lg font-semibold text-muted-foreground tracking-wider">REALTIME OUTPUT</h2>
         {!data ? (
           <div className="flex flex-col gap-4 animate-pulse">
-            <Skeleton className="h-32 w-full rounded-lg" />
-            <Skeleton className="h-32 w-full rounded-lg" />
-            <Skeleton className="h-32 w-full rounded-lg" />
+            <Skeleton className="h-40 w-full rounded-lg" />
+            <Skeleton className="h-40 w-full rounded-lg" />
+            <Skeleton className="h-40 w-full rounded-lg" />
           </div>
         ) : (
           <>
@@ -161,18 +157,24 @@ const SidebarContent = () => {
               value={formatNumber(data.kpi.lasting)}
               icon={<PackageCheck className="h-8 w-8 text-[hsl(var(--chart-1))]" />}
               description="Total Output Aktual"
+              progress={calculateProgress(data.inProgress.lasting)}
+              progressColor="hsl(var(--chart-1))"
             />
             <MetricCard
               title="PU Pouring"
               value={formatNumber(data.kpi.puPouring)}
               icon={<Droplets className="h-8 w-8 text-[hsl(var(--chart-2))]" />}
               description="Total Output Aktual"
+              progress={calculateProgress(data.inProgress.puPouring)}
+              progressColor="hsl(var(--chart-2))"
             />
             <MetricCard
               title="Packing"
               value={formatNumber(data.kpi.packing)}
               icon={<Box className="h-8 w-8 text-[hsl(var(--chart-3))]" />}
               description="Total Output Aktual"
+              progress={calculateProgress(data.inProgress.packing)}
+              progressColor="hsl(var(--chart-3))"
             />
           </>
         )}
