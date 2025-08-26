@@ -54,8 +54,8 @@ const DashboardContent = () => {
 
   if (loading || !data) {
     return (
-      <div className="flex-1 p-6 grid grid-cols-1 md:grid-cols-2 gap-8 animate-pulse">
-          <div className="flex flex-col gap-6">
+      <div className="flex-1 p-6 grid grid-cols-1 md:grid-cols-5 gap-8 animate-pulse">
+          <div className="md:col-span-3 flex flex-col gap-6">
               <Skeleton className="h-10 w-1/3" />
               <div className="grid grid-cols-1 gap-6">
                 <Skeleton className="h-48 rounded-lg" />
@@ -63,7 +63,7 @@ const DashboardContent = () => {
                 <Skeleton className="h-48 rounded-lg" />
               </div>
           </div>
-           <div className="flex flex-col gap-6">
+           <div className="md:col-span-2 flex flex-col gap-6">
               <Skeleton className="h-10 w-1/3" />
               <div className="grid grid-cols-1 gap-6">
                 <Skeleton className="h-64 rounded-lg" />
@@ -76,9 +76,9 @@ const DashboardContent = () => {
   }
 
   return (
-    <main className="flex-1 p-6 grid grid-cols-1 md:grid-cols-2 gap-8 overflow-hidden">
-      {/* Kolom Kiri: In Progress */}
-      <div className="flex flex-col gap-4">
+    <main className="flex-1 p-6 grid grid-cols-1 md:grid-cols-5 gap-8 overflow-hidden">
+      {/* Kolom Kiri: In Progress (lebih lebar) */}
+      <div className="md:col-span-3 flex flex-col gap-4">
           <h2 className="text-2xl font-bold flex items-center gap-3 text-foreground/90">
               <Activity className="h-7 w-7 text-primary" /> Work Orders In Progress
           </h2>
@@ -89,8 +89,8 @@ const DashboardContent = () => {
           </div>
       </div>
 
-      {/* Kolom Kanan: Queue */}
-      <div className="flex flex-col gap-4">
+      {/* Kolom Kanan: Queue (lebih sempit) */}
+      <div className="md:col-span-2 flex flex-col gap-4">
           <h2 className="text-2xl font-bold flex items-center gap-3 text-foreground/90">
               <ListTodo className="h-7 w-7 text-primary" /> Production Queue
           </h2>
