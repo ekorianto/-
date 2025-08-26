@@ -35,7 +35,7 @@ const DashboardContent = () => {
   useEffect(() => {
     const fetchData = async () => {
         try {
-            const dashboardData = getDashboardData();
+            const dashboardData = await getDashboardData();
             setData(dashboardData);
         } catch (error) {
             console.error("Failed to fetch data", error);
@@ -98,8 +98,8 @@ const SidebarContent = () => {
   const [data, setData] = useState<DashboardData | null>(null);
 
   useEffect(() => {
-    const fetchData = () => {
-      const dashboardData = getDashboardData();
+    const fetchData = async () => {
+      const dashboardData = await getDashboardData();
       setData(dashboardData);
     };
     fetchData();
