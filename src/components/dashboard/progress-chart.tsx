@@ -33,21 +33,19 @@ export function ProgressChart({ qtySpk, qtyAktual, color }: ProgressChartProps) 
     { name: "remaining", value: remaining, fill: "hsl(var(--muted))" },
   ];
 
-  const percentage = Math.round(progress);
-
   return (
-    <div className="relative flex items-center justify-center">
+    <div className="relative flex items-center justify-center w-full h-full">
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-square max-h-[120px]"
+        className="mx-auto aspect-square w-full h-full"
       >
         <RechartsPieChart>
           <Pie
             data={chartData}
             dataKey="value"
             nameKey="name"
-            innerRadius={40}
-            outerRadius={55}
+            innerRadius={"70%"}
+            outerRadius={"100%"}
             strokeWidth={2}
             startAngle={90}
             endAngle={450}
@@ -58,14 +56,6 @@ export function ProgressChart({ qtySpk, qtyAktual, color }: ProgressChartProps) 
           </Pie>
         </RechartsPieChart>
       </ChartContainer>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-         <span className="text-3xl font-bold" style={{ color }}>
-          {`${percentage}%`}
-        </span>
-        <span className="text-xs text-muted-foreground mt-1">
-          {qtyAktual} / {qtySpk}
-        </span>
-      </div>
     </div>
   )
 }

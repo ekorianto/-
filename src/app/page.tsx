@@ -156,7 +156,6 @@ const SidebarContent = () => {
               title="Lasting"
               value={formatNumber(data.kpi.lasting)}
               icon={<PackageCheck className="h-8 w-8 text-[hsl(var(--chart-1))]" />}
-              description="Total Output Aktual"
               progress={calculateProgress(data.inProgress.lasting)}
               progressColor="hsl(var(--chart-1))"
             />
@@ -164,7 +163,6 @@ const SidebarContent = () => {
               title="PU Pouring"
               value={formatNumber(data.kpi.puPouring)}
               icon={<Droplets className="h-8 w-8 text-[hsl(var(--chart-2))]" />}
-              description="Total Output Aktual"
               progress={calculateProgress(data.inProgress.puPouring)}
               progressColor="hsl(var(--chart-2))"
             />
@@ -172,7 +170,6 @@ const SidebarContent = () => {
               title="Packing"
               value={formatNumber(data.kpi.packing)}
               icon={<Box className="h-8 w-8 text-[hsl(var(--chart-3))]" />}
-              description="Total Output Aktual"
               progress={calculateProgress(data.inProgress.packing)}
               progressColor="hsl(var(--chart-3))"
             />
