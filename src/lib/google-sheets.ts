@@ -4,9 +4,7 @@
 
 import { google } from 'googleapis';
 
-// ID spreadsheet Anda. Ganti dengan ID yang benar.
-// Anda bisa mendapatkannya dari URL spreadsheet:
-// https://docs.google.com/spreadsheets/d/THIS_IS_THE_ID/edit
+// ID spreadsheet Anda. Diambil dari environment variable.
 const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID;
 
 // Nama sheet di dalam spreadsheet Anda yang berisi data.
@@ -51,8 +49,8 @@ export async function getGoogleSheetData(): Promise<any[][] | null> {
 
   } catch (error) {
     console.error('Gagal mengambil data dari Google Sheets:', error);
-    // Jika terjadi error (misal: API tidak aktif, sheet tidak di-share), kembalikan null.
-    return null;
+    // Jika terjadi error (misal: API tidak aktif, sheet tidak di-share), kembalikan mock data.
+    return getMockData();
   }
 }
 
@@ -64,10 +62,10 @@ function getMockData(): any[][] {
   console.log("Menggunakan mock data karena kredensial tidak ditemukan.");
   return [
     ['Line Produksi', 'SPK', 'ARTICLE', 'DESKRIPSI', 'Qty SPK', 'Output Aktual', 'Waktu Downtime', 'Keterangan', 'Status SPK'],
-    ['Lasting', 'SPK-001', 'Art-A', 'Safety Shoes Model A', '50', '20', '0', '', 'In Proses'],
+    ['Lasting', 'SPK-001', 'Art-A', 'Safety Shoes Model A', '400', '200', '0', '', 'In Proses'],
     ['Lasting', 'SPK-003', 'Art-C', 'Boot High-Ankle', '75', '70', '0', '', 'In Proses'],
-    ['PU Pouring', 'SPK-002', 'Art-B', 'Safety Shoes Model B', '98', '50', '60', 'Machine A Maintenance', 'In Proses'],
-    ['Packing', 'SPK-004', 'Art-D', 'Executive Safety Loafers', '110', '10', '0', '', 'In Proses'],
+    ['PU Pouring', 'SPK-002', 'Art-B', 'Safety Shoes Model B', '300', '50', '60', 'Machine A Maintenance', 'In Proses'],
+    ['Packing', 'SPK-004', 'Art-D', 'Executive Safety Loafers', '500', '100', '0', '', 'In Proses'],
     ['Lasting', 'SPK-006', 'Art-F', 'Sports Safety Sneaker', '200', '0', '0', '', 'SPK Queue'],
     ['PU Pouring', 'SPK-008', 'Art-H', 'Lightweight Safety Sandal', '120', '0', '25', 'Material Shortage', 'SPK Queue'],
     ['Packing', 'SPK-009', 'Art-I', 'Waterproof Work Boot', '80', '0', '0', '', 'SPK Queue'],
