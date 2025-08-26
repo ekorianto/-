@@ -14,32 +14,32 @@ interface WorkOrderTableProps {
 }
 
 function formatNumber(num: number) {
-    if (typeof num !== 'number') return '0';
+    if (typeof num !== 'number' || isNaN(num)) return '0';
     return new Intl.NumberFormat('en-US').format(num);
 }
 
 export function WorkOrderTable({ data }: WorkOrderTableProps) {
   return (
-      <ScrollArea className="h-[250px] rounded-md border">
+      <ScrollArea className="h-full">
         <Table>
-          <TableHeader className="sticky top-0 bg-muted/80 backdrop-blur-sm">
+          <TableHeader className="sticky top-0 bg-card z-10">
             <TableRow>
-              <TableHead className="w-[120px]">SPK</TableHead>
-              <TableHead className="w-[100px]">Article</TableHead>
-              <TableHead>Deskripsi</TableHead>
-              <TableHead className="text-right">Qty</TableHead>
+              <TableHead className="w-[100px] font-bold">SPK</TableHead>
+              <TableHead className="w-[100px] font-bold">Article</TableHead>
+              <TableHead className="font-bold">Deskripsi</TableHead>
+              <TableHead className="text-right font-bold">Qty</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.length > 0 ? (
               data.map((item, index) => (
-                <TableRow key={`${item.spk}-${index}`}>
-                  <TableCell className="font-medium">{item.spk}</TableCell>
-                   <TableCell className="font-medium">{item.article}</TableCell>
-                  <TableCell className="max-w-[150px] truncate text-muted-foreground" title={item.deskripsi}>
+                <TableRow key={`${item.spk}-${index}`} className="text-xs">
+                  <TableCell className="font-medium py-1">{item.spk}</TableCell>
+                   <TableCell className="font-medium py-1">{item.article}</TableCell>
+                  <TableCell className="max-w-[150px] truncate text-muted-foreground py-1" title={item.deskripsi}>
                     {item.deskripsi}
                   </TableCell>
-                  <TableCell className="text-right font-mono">
+                  <TableCell className="text-right font-mono font-semibold py-1">
                     {formatNumber(item.qty)}
                   </TableCell>
                 </TableRow>

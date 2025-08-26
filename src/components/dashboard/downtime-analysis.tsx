@@ -13,6 +13,7 @@ interface DowntimeAnalysisProps {
 }
 
 function formatNumber(num: number) {
+  if (typeof num !== 'number' || isNaN(num)) return '0';
   return new Intl.NumberFormat('en-US').format(num);
 }
 
@@ -24,40 +25,38 @@ export function DowntimeAnalysis({ downtime }: DowntimeAnalysisProps) {
   }));
 
   return (
-    <>
-      <Card className="border-none shadow-none">
-        <CardHeader className="p-2">
-          <CardTitle className="flex items-center gap-2 text-md">
-            <Wrench className="h-5 w-5" /> Downtime Analysis
-          </CardTitle>
-           <CardDescription>
-             Total: <strong className="text-lg text-foreground">{formatNumber(downtime.total)}</strong> min
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="p-0">
-          <DowntimeChart data={downtimeChartData} />
-           <ScrollArea className="h-[150px] mt-4">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="h-8">Keterangan</TableHead>
-                  <TableHead className="h-8 text-right">Menit</TableHead>
+    <Card className="border-none shadow-none bg-transparent">
+      <CardHeader className="p-2">
+        <CardTitle className="flex items-center gap-2 text-md font-bold">
+          <Wrench className="h-5 w-5" /> Downtime Analysis
+        </CardTitle>
+         <CardDescription>
+           Total: <strong className="text-xl font-bold text-foreground">{formatNumber(downtime.total)}</strong> min
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="p-0">
+        <DowntimeChart data={downtimeChartData} />
+         <ScrollArea className="h-[140px] mt-4">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="h-8 font-bold">Keterangan</TableHead>
+                <TableHead className="h-8 text-right font-bold">Menit</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {downtime.labels.map((label, index) => (
+                <TableRow key={index}>
+                  <TableCell className="py-1 font-medium">{label}</TableCell>
+                  <TableCell className="py-1 text-right font-mono">
+                    {formatNumber(downtime.data[index])}
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {downtime.labels.map((label, index) => (
-                  <TableRow key={index}>
-                    <TableCell className="py-2 font-medium">{label}</TableCell>
-                    <TableCell className="py-2 text-right font-mono">
-                      {formatNumber(downtime.data[index])}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </ScrollArea>
-        </CardContent>
-      </Card>
-    </>
+              ))}
+            </TableBody>
+          </Table>
+        </ScrollArea>
+      </CardContent>
+    </Card>
   );
 }

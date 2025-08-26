@@ -34,8 +34,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
 
 
   return (
-    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[180px]">
-      <ResponsiveContainer width="100%" height={180}>
+    <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[160px]">
+      <ResponsiveContainer width="100%" height={160}>
         <RechartsPieChart>
           <ChartTooltip
             cursor={false}
@@ -45,8 +45,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
             data={chartData}
             dataKey="value"
             nameKey="name"
-            innerRadius={40}
-            outerRadius={60}
+            innerRadius={45}
+            outerRadius={70}
             strokeWidth={2}
             labelLine={false}
             label={({
@@ -55,9 +55,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
               innerRadius,
               outerRadius,
               percent,
-              index
             }) => {
-               if (percent < 0.05) return null; // Hide small labels
+               if (percent < 0.05) return null;
               const RADIAN = Math.PI / 180
               const radius = innerRadius + (outerRadius - innerRadius) * 0.5
               const x = cy + radius * Math.cos(-midAngle * RADIAN)
@@ -67,8 +66,8 @@ export function DowntimeChart({ data }: DowntimeChartProps) {
                 <text
                   x={x}
                   y={y}
-                  fill="white"
-                  className="text-[10px] font-bold"
+                  fill="hsl(var(--card))"
+                  className="text-[11px] font-bold"
                   textAnchor="middle"
                   dominantBaseline="central"
                 >
