@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Wrench, AlertTriangle } from 'lucide-react';
+import { Wrench } from 'lucide-react';
 import { DowntimeChart } from './downtime-chart';
 import type { DashboardData } from '@/lib/types';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -25,13 +25,13 @@ export function DowntimeAnalysis({ downtime }: DowntimeAnalysisProps) {
 
   return (
     <>
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Wrench className="h-4 w-4" /> Downtime Analysis
+      <Card className="border-none shadow-none">
+        <CardHeader className="p-2">
+          <CardTitle className="flex items-center gap-2 text-md">
+            <Wrench className="h-5 w-5" /> Downtime Analysis
           </CardTitle>
            <CardDescription>
-             Total: <strong className="text-md text-foreground">{formatNumber(downtime.total)}</strong> min
+             Total: <strong className="text-lg text-foreground">{formatNumber(downtime.total)}</strong> min
           </CardDescription>
         </CardHeader>
         <CardContent className="p-0">
@@ -47,8 +47,8 @@ export function DowntimeAnalysis({ downtime }: DowntimeAnalysisProps) {
               <TableBody>
                 {downtime.labels.map((label, index) => (
                   <TableRow key={index}>
-                    <TableCell className="py-1 font-medium">{label}</TableCell>
-                    <TableCell className="py-1 text-right font-mono">
+                    <TableCell className="py-2 font-medium">{label}</TableCell>
+                    <TableCell className="py-2 text-right font-mono">
                       {formatNumber(downtime.data[index])}
                     </TableCell>
                   </TableRow>

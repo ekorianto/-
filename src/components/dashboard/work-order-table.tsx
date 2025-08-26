@@ -14,14 +14,15 @@ interface WorkOrderTableProps {
 }
 
 function formatNumber(num: number) {
-  return new Intl.NumberFormat('en-US').format(num);
+    if (typeof num !== 'number') return '0';
+    return new Intl.NumberFormat('en-US').format(num);
 }
 
 export function WorkOrderTable({ data }: WorkOrderTableProps) {
   return (
-      <ScrollArea className="h-[300px] rounded-md">
+      <ScrollArea className="h-[250px] rounded-md border">
         <Table>
-          <TableHeader className="sticky top-0 bg-card">
+          <TableHeader className="sticky top-0 bg-muted/80 backdrop-blur-sm">
             <TableRow>
               <TableHead className="w-[120px]">SPK</TableHead>
               <TableHead>Deskripsi</TableHead>
