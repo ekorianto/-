@@ -137,9 +137,12 @@ const SidebarContent = () => {
     <div className="flex h-full flex-col gap-6 bg-card p-6 border-r border-border/20 shadow-2xl">
       <div className="flex items-center gap-4 border-b border-border/20 pb-4">
         <HardHat className="h-12 w-12 text-primary" />
-        <h1 className="text-xl font-bold tracking-tight text-primary">
-          GOLDEN SHENZHEN SAFETY INDONESIA
-        </h1>
+        <div>
+          <h1 className="text-xl font-bold tracking-tight text-primary">
+            GOLDEN SHENZHEN SAFETY INDONESIA
+          </h1>
+          <p className="text-sm font-semibold text-muted-foreground">KAWANLAMA MANUFACTURING</p>
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-6 overflow-auto">
         <h2 className="text-lg font-semibold text-muted-foreground tracking-wider">REALTIME OUTPUT</h2>
@@ -154,21 +157,21 @@ const SidebarContent = () => {
             <MetricCard
               title="Lasting"
               value={formatNumber(data.kpi.lasting)}
-              icon={<PackageCheck className="h-8 w-8 text-[hsl(var(--chart-1))]" />}
+              icon={<LastingIcon />}
               progress={calculateProgress(data.inProgress.lasting)}
               progressColor="hsl(var(--chart-1))"
             />
             <MetricCard
               title="PU Pouring"
               value={formatNumber(data.kpi.puPouring)}
-              icon={<Droplets className="h-8 w-8 text-[hsl(var(--chart-2))]" />}
+              icon={<PuPouringIcon />}
               progress={calculateProgress(data.inProgress.puPouring)}
               progressColor="hsl(var(--chart-2))"
             />
             <MetricCard
               title="Packing"
               value={formatNumber(data.kpi.packing)}
-              icon={<Box className="h-8 w-8 text-[hsl(var(--chart-3))]" />}
+              icon={<PackingIcon />}
               progress={calculateProgress(data.inProgress.packing)}
               progressColor="hsl(var(--chart-3))"
             />
