@@ -23,11 +23,11 @@
     --border: 240 6% 90%;
     --input: 240 6% 90%;
     --ring: 262 82% 57%;
-    --chart-1: 22 95% 59%;  /* Line 1 - Orange */
-    --chart-2: 202 85% 51%; /* Line 2 - Cyan */
-    --chart-3: 330 85% 60%; /* Line 3 - Pink */
-    --chart-4: 160 70% 45%; /* Downtime 1 - Green */
-    --chart-5: 280 70% 55%; /* Downtime 2 - Purple */
+    --chart-1: 34 95% 55%; /* Orange */
+    --chart-2: 210 85% 55%; /* Blue */
+    --chart-3: 150 75% 45%; /* Green */
+    --chart-4: 330 85% 60%; /* Pink */
+    --chart-5: 50 95% 50%; /* Yellow */
     --radius: 0.5rem;
   }
  

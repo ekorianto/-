@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Factory, TrendingUp, PackageCheck, ListTodo, Wrench, PanelLeft, Clock, Activity, Box } from 'lucide-react';
+import { Factory, TrendingUp, PackageCheck, ListTodo, Wrench, PanelLeft, Clock, Activity, Box, FileText } from 'lucide-react';
 import { getDashboardData } from '@/lib/data';
 import type { DashboardData, WorkOrder } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,7 @@ function formatNumber(num: number) {
 }
 
 const LineCard = ({ title, data, icon, color }: { title: string, data: WorkOrder[], icon: React.ReactNode, color: string }) => (
-    <Card>
+    <Card className="h-full">
         <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base font-semibold" style={{ color }}>
                 {icon} {title}
@@ -35,25 +35,22 @@ const DashboardContent = () => {
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const fetchData = () => {
-    try {
-      // In a real app, this would be an API call.
-      // e.g., fetch('/api/dashboard-data').then(res => res.json()).then(setData);
-      const dashboardData = getDashboardData();
-      setData(dashboardData);
-    } catch (error) {
-      console.error("Failed to fetch data", error);
-      // Handle error state if necessary
-    } finally {
-       if (loading) setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchData = () => {
+        try {
+            const dashboardData = getDashboardData();
+            setData(dashboardData);
+        } catch (error) {
+            console.error("Failed to fetch data", error);
+        } finally {
+            if (loading) setLoading(false);
+        }
+    };
+    
     fetchData(); // Fetch data on initial load
     const intervalId = setInterval(fetchData, 60000); // Refresh every 60 seconds
     return () => clearInterval(intervalId); // Cleanup on component unmount
-  }, []);
+  }, [loading]); // dependency on loading to set it to false once
 
   if (loading || !data) {
     return (
@@ -150,8 +147,8 @@ const SidebarContent = () => {
        <div className="flex h-full flex-col gap-4 bg-muted/40 p-4 lg:gap-6 lg:p-6">
           <div className="flex items-center gap-2 border-b pb-4">
             <Factory className="h-7 w-7 text-primary" />
-            <h1 className="text-lg font-bold tracking-tight md:text-xl">
-              GSSI PULSE
+            <h1 className="text-sm font-bold tracking-tight md:text-base">
+              GOLDEN SHENZHEN SAFETY INDONESIA
             </h1>
           </div>
           <div className="flex flex-1 flex-col gap-4 overflow-auto">
@@ -170,8 +167,8 @@ const SidebarContent = () => {
     <div className="flex h-full flex-col gap-4 bg-card p-4 lg:gap-6 lg:p-6">
       <div className="flex items-center gap-2 border-b pb-4">
         <Factory className="h-7 w-7 text-primary" />
-        <h1 className="text-lg font-bold tracking-tight md:text-xl">
-          GSSI PULSE
+        <h1 className="text-sm font-bold tracking-tight md:text-base">
+          GOLDEN SHENZHEN SAFETY INDONESIA
         </h1>
       </div>
       <div className="flex flex-1 flex-col gap-4 overflow-auto">
@@ -179,19 +176,19 @@ const SidebarContent = () => {
         <MetricCard
           title="Lasting"
           value={formatNumber(data.kpi.lasting)}
-          icon={<TrendingUp className="h-5 w-5 text-[hsl(var(--chart-1))]" />}
+          icon={<PackageCheck className="h-5 w-5 text-[hsl(var(--chart-1))]" />}
           description="Total Qty SPK"
         />
         <MetricCard
           title="PU Pouring"
           value={formatNumber(data.kpi.puPouring)}
-          icon={<TrendingUp className="h-5 w-5 text-[hsl(var(--chart-2))]" />}
+          icon={<PackageCheck className="h-5 w-5 text-[hsl(var(--chart-2))]" />}
           description="Total Qty SPK"
         />
         <MetricCard
           title="Packing"
           value={formatNumber(data.kpi.packing)}
-          icon={<TrendingUp className="h-5 w-5 text-[hsl(var(--chart-3))]" />}
+          icon={<PackageCheck className="h-5 w-5 text-[hsl(var(--chart-3))]" />}
           description="Total Qty SPK"
         />
         <div className="mt-auto">

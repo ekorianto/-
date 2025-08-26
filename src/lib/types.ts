@@ -1,5 +1,6 @@
 export type WorkOrder = {
   spk: string;
+  article: string;
   deskripsi: string;
   qty: number;
 };

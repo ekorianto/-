@@ -11,28 +11,28 @@ export function getDashboardData(): DashboardData {
     },
     inProgress: {
       lasting: [
-        { spk: 'SPK-001', deskripsi: 'Safety Shoes Model A', qty: 50 },
-        { spk: 'SPK-003', deskripsi: 'Boot High-Ankle', qty: 75 },
+        { spk: 'SPK-001', article: 'Art-A', deskripsi: 'Safety Shoes Model A', qty: 50 },
+        { spk: 'SPK-003', article: 'Art-C', deskripsi: 'Boot High-Ankle', qty: 75 },
       ],
-      puPouring: [{ spk: 'SPK-002', deskripsi: 'Safety Shoes Model B', qty: 98 }],
+      puPouring: [{ spk: 'SPK-002', article: 'Art-B', deskripsi: 'Safety Shoes Model B', qty: 98 }],
       packing: [
-        { spk: 'SPK-004', deskripsi: 'Executive Safety Loafers', qty: 110 },
-        { spk: 'SPK-005', deskripsi: 'Standard Work Boot', qty: 100 },
+        { spk: 'SPK-004', article: 'Art-D', deskripsi: 'Executive Safety Loafers', qty: 110 },
+        { spk: 'SPK-005', article: 'Art-E', deskripsi: 'Standard Work Boot', qty: 100 },
       ],
     },
     queue: {
       lasting: [
-        { spk: 'SPK-006', deskripsi: 'Sports Safety Sneaker', qty: 200 },
-        { spk: 'SPK-007', deskripsi: 'Heavy-Duty Work Boot', qty: 150 },
+        { spk: 'SPK-006', article: 'Art-F', deskripsi: 'Sports Safety Sneaker', qty: 200 },
+        { spk: 'SPK-007', article: 'Art-G', deskripsi: 'Heavy-Duty Work Boot', qty: 150 },
       ],
       puPouring: [
-        { spk: 'SPK-001', deskripsi: 'Safety Shoes Model A', qty: 50 },
-        { spk: 'SPK-003', deskripsi: 'Boot High-Ankle', qty: 75 },
-        { spk: 'SPK-008', deskripsi: 'Lightweight Safety Sandal', qty: 120 },
+        { spk: 'SPK-001', article: 'Art-A', deskripsi: 'Safety Shoes Model A', qty: 50 },
+        { spk: 'SPK-003', article: 'Art-C', deskripsi: 'Boot High-Ankle', qty: 75 },
+        { spk: 'SPK-008', article: 'Art-H', deskripsi: 'Lightweight Safety Sandal', qty: 120 },
       ],
       packing: [
-        { spk: 'SPK-002', deskripsi: 'Safety Shoes Model B', qty: 98 },
-        { spk: 'SPK-009', deskripsi: 'Waterproof Work Boot', qty: 80 },
+        { spk: 'SPK-002', article: 'Art-B', deskripsi: 'Safety Shoes Model B', qty: 98 },
+        { spk: 'SPK-009', article: 'Art-I', deskripsi: 'Waterproof Work Boot', qty: 80 },
       ],
     },
     downtime: {

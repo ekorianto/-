@@ -25,6 +25,7 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
           <TableHeader className="sticky top-0 bg-muted/80 backdrop-blur-sm">
             <TableRow>
               <TableHead className="w-[120px]">SPK</TableHead>
+              <TableHead className="w-[100px]">Article</TableHead>
               <TableHead>Deskripsi</TableHead>
               <TableHead className="text-right">Qty</TableHead>
             </TableRow>
@@ -34,7 +35,8 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
               data.map((item, index) => (
                 <TableRow key={`${item.spk}-${index}`}>
                   <TableCell className="font-medium">{item.spk}</TableCell>
-                  <TableCell className="max-w-[200px] truncate text-muted-foreground" title={item.deskripsi}>
+                   <TableCell className="font-medium">{item.article}</TableCell>
+                  <TableCell className="max-w-[150px] truncate text-muted-foreground" title={item.deskripsi}>
                     {item.deskripsi}
                   </TableCell>
                   <TableCell className="text-right font-mono">
@@ -45,7 +47,7 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={3}
+                  colSpan={4}
                   className="h-24 text-center text-muted-foreground"
                 >
                   Tidak ada data untuk ditampilkan.
