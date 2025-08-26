@@ -1,50 +1,94 @@
-import type { DashboardData } from '@/lib/types';
+'use server';
 
-// Ini adalah data mock untuk mensimulasikan output dari Code.gs Anda.
-// Di aplikasi nyata, ini bisa berasal dari database atau API.
-export function getDashboardData(): DashboardData {
+import type { DashboardData } from '@/lib/types';
+import { getGoogleSheetData } from '@/lib/google-sheets';
+
+/**
+ * Titik masuk utama untuk mengambil data dasbor.
+ * Fungsi ini sekarang memanggil pembungkus Google Sheets.
+ *
+ * @returns {Promise<DashboardData>} Data yang telah diproses untuk ditampilkan di dasbor.
+ */
+export async function getDashboardData(): Promise<DashboardData> {
+  // Panggil fungsi yang mengambil data dari Google Sheets.
+  // Kode ini akan berfungsi setelah Anda mengkonfigurasi kredensial.
+  const rawData = await getGoogleSheetData();
+
+  // Jika data tidak dapat diambil (misalnya, kredensial salah),
+  // kita kembalikan struktur data kosong untuk mencegah error di UI.
+  if (!rawData || rawData.length === 0) {
+    console.error("Tidak ada data yang diterima dari Google Sheets.");
+    return {
+      kpi: { lasting: 0, puPouring: 0, packing: 0 },
+      inProgress: { lasting: [], puPouring: [], packing: [] },
+      queue: { lasting: [], puPouring: [], packing: [] },
+      downtime: { total: 0, labels: [], data: [] },
+    };
+  }
+
+  // Bagian ini memproses data mentah dari spreadsheet menjadi format yang dibutuhkan oleh dasbor.
+  const headers = rawData[0];
+  const rows = rawData.slice(1);
+
+  const colIndex: { [key: string]: number } = {};
+  headers.forEach((h, i) => {
+    colIndex[h.trim()] = i;
+  });
+
+  const inProgress: DashboardData['inProgress'] = { lasting: [], puPouring: [], packing: [] };
+  const queue: DashboardData['queue'] = { lasting: [], puPouring: [], packing: [] };
+  const downtimeMap: { [key: string]: number } = {};
+
+  rows.forEach(row => {
+    const line = row[colIndex['Line Produksi']]?.toString().trim();
+    const spk = row[colIndex['SPK']];
+    const article = row[colIndex['ARTICLE']];
+    const deskripsi = row[colIndex['DESKRIPSI']];
+    const qtySpk = parseInt(row[colIndex['Qty SPK']]) || 0;
+    const outputAktual = parseInt(row[colIndex['Output Aktual']]) || 0;
+    const downtime = parseFloat(row[colIndex['Waktu Downtime']]) || 0;
+    const keterangan = row[colIndex['Keterangan']]?.toString().trim() || 'Tidak ada keterangan';
+    const status = row[colIndex['Status SPK']]?.toString().trim();
+
+    if (downtime > 0 && keterangan) {
+      downtimeMap[keterangan] = (downtimeMap[keterangan] || 0) + downtime;
+    }
+
+    const item = { spk, article, deskripsi, qty: qtySpk };
+
+    const isInProgress = status === 'In Proses' || (outputAktual > 0 && outputAktual < qtySpk);
+    const isQueue = status === 'SPK Queue' || outputAktual === 0;
+
+    if (line === 'Lasting') {
+      if (isInProgress) inProgress.lasting.push(item);
+      if (isQueue) queue.lasting.push(item);
+    } else if (line === 'Pu Puoring' || line === 'PU Pouring') {
+      if (isInProgress) inProgress.puPouring.push(item);
+      if (isQueue) queue.puPouring.push(item);
+    } else if (line === 'Packing') {
+      if (isInProgress) inProgress.packing.push(item);
+      if (isQueue) queue.packing.push(item);
+    }
+  });
+
+  const kpi = {
+    lasting: inProgress.lasting.reduce((sum, i) => sum + i.qty, 0),
+    puPouring: inProgress.puPouring.reduce((sum, i) => sum + i.qty, 0),
+    packing: inProgress.packing.reduce((sum, i) => sum + i.qty, 0),
+  };
+
+  const downtimeLabels = Object.keys(downtimeMap);
+  const downtimeData = Object.values(downtimeMap);
+  const downtimeTotal = downtimeData.reduce((sum, val) => sum + val, 0);
+
   return {
-    kpi: {
-      lasting: 125,
-      puPouring: 98,
-      packing: 210,
-    },
-    inProgress: {
-      lasting: [
-        { spk: 'SPK-001', article: 'Art-A', deskripsi: 'Safety Shoes Model A', qty: 50 },
-        { spk: 'SPK-003', article: 'Art-C', deskripsi: 'Boot High-Ankle', qty: 75 },
-      ],
-      puPouring: [{ spk: 'SPK-002', article: 'Art-B', deskripsi: 'Safety Shoes Model B', qty: 98 }],
-      packing: [
-        { spk: 'SPK-004', article: 'Art-D', deskripsi: 'Executive Safety Loafers', qty: 110 },
-        { spk: 'SPK-005', article: 'Art-E', deskripsi: 'Standard Work Boot', qty: 100 },
-      ],
-    },
-    queue: {
-      lasting: [
-        { spk: 'SPK-006', article: 'Art-F', deskripsi: 'Sports Safety Sneaker', qty: 200 },
-        { spk: 'SPK-007', article: 'Art-G', deskripsi: 'Heavy-Duty Work Boot', qty: 150 },
-      ],
-      puPouring: [
-        { spk: 'SPK-001', article: 'Art-A', deskripsi: 'Safety Shoes Model A', qty: 50 },
-        { spk: 'SPK-003', article: 'Art-C', deskripsi: 'Boot High-Ankle', qty: 75 },
-        { spk: 'SPK-008', article: 'Art-H', deskripsi: 'Lightweight Safety Sandal', qty: 120 },
-      ],
-      packing: [
-        { spk: 'SPK-002', article: 'Art-B', deskripsi: 'Safety Shoes Model B', qty: 98 },
-        { spk: 'SPK-009', article: 'Art-I', deskripsi: 'Waterproof Work Boot', qty: 80 },
-      ],
-    },
+    kpi,
+    inProgress,
+    queue,
     downtime: {
-      total: 135,
-      labels: [
-        'Machine A Maintenance',
-        'Material Shortage',
-        'Operator Break',
-        'Machine C Calibration',
-        'Power Outage',
-      ],
-      data: [60, 25, 30, 15, 5],
+      total: downtimeTotal,
+      labels: downtimeLabels,
+      data: downtimeData,
     },
   };
 }
