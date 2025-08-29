@@ -26,17 +26,17 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
         <Table>
           <TableHeader className="sticky top-0 bg-secondary/50 backdrop-blur-sm z-10">
             <TableRow>
-              <TableHead className="w-[150px] font-bold text-xl">SPK</TableHead>
-              <TableHead className="w-[150px] font-bold text-xl">Article</TableHead>
-              <TableHead className="font-bold text-xl">Deskripsi</TableHead>
-              <TableHead className="text-right font-bold text-xl">Qty SPK</TableHead>
-              <TableHead className="text-right font-bold text-xl">Qty Aktual</TableHead>
+              <TableHead className="w-[150px] font-bold text-2xl">SPK</TableHead>
+              <TableHead className="w-[150px] font-bold text-2xl">Article</TableHead>
+              <TableHead className="font-bold text-2xl">Deskripsi</TableHead>
+              <TableHead className="text-right font-bold text-2xl">Qty SPK</TableHead>
+              <TableHead className="text-right font-bold text-2xl">Qty Aktual</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.length > 0 ? (
               data.map((item, index) => (
-                <TableRow key={`${item.spk}-${index}`} className="text-lg">
+                <TableRow key={`${item.spk}-${index}`} className="text-xl">
                   <TableCell className="font-medium py-2">{item.spk}</TableCell>
                    <TableCell className="font-medium py-2">{item.article}</TableCell>
                   <TableCell className="max-w-[250px] truncate text-muted-foreground py-2" title={item.deskripsi}>
