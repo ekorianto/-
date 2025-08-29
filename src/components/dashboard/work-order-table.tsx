@@ -26,26 +26,26 @@ export function WorkOrderTable({ data }: WorkOrderTableProps) {
         <Table>
           <TableHeader className="sticky top-0 bg-secondary/50 backdrop-blur-sm z-10">
             <TableRow>
-              <TableHead className="w-[150px] font-bold text-lg">SPK</TableHead>
-              <TableHead className="w-[150px] font-bold text-lg">Article</TableHead>
-              <TableHead className="font-bold text-lg">Deskripsi</TableHead>
-              <TableHead className="text-right font-bold text-lg">Qty SPK</TableHead>
-              <TableHead className="text-right font-bold text-lg">Qty Aktual</TableHead>
+              <TableHead className="w-[150px] font-bold text-xl">SPK</TableHead>
+              <TableHead className="w-[150px] font-bold text-xl">Article</TableHead>
+              <TableHead className="font-bold text-xl">Deskripsi</TableHead>
+              <TableHead className="text-right font-bold text-xl">Qty SPK</TableHead>
+              <TableHead className="text-right font-bold text-xl">Qty Aktual</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.length > 0 ? (
               data.map((item, index) => (
-                <TableRow key={`${item.spk}-${index}`} className="text-base">
-                  <TableCell className="font-medium py-2 text-base">{item.spk}</TableCell>
-                   <TableCell className="font-medium py-2 text-base">{item.article}</TableCell>
+                <TableRow key={`${item.spk}-${index}`} className="text-lg">
+                  <TableCell className="font-medium py-2">{item.spk}</TableCell>
+                   <TableCell className="font-medium py-2">{item.article}</TableCell>
                   <TableCell className="max-w-[250px] truncate text-muted-foreground py-2" title={item.deskripsi}>
                     {item.deskripsi}
                   </TableCell>
-                  <TableCell className="text-right font-mono font-semibold py-2 text-base">
+                  <TableCell className="text-right font-mono font-semibold py-2">
                     {formatNumber(item.qty)}
                   </TableCell>
-                  <TableCell className="text-right font-mono font-semibold py-2 text-base text-green-400">
+                  <TableCell className="text-right font-mono font-semibold py-2 text-green-400">
                       {/* QtyAktual is often 0 for queue items, so show only if > 0 */}
                       {item.qtyAktual > 0 ? formatNumber(item.qtyAktual) : '-'}
                   </TableCell>
